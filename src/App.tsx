@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CarteProduit } from "./components/CarteProduit.tsx";
+import { Entete } from "./components/Entete.tsx";
+import { Catalogue } from "./components/Catalogue.tsx";
 import { Panier } from "./components/Panier.tsx";
 import { catalogue } from "./catalogue.ts";
 import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
@@ -27,10 +28,7 @@ function App() {
 
   return (
     <>
-      <header className="entete">
-        <h1>Mini-boutique</h1>
-        <p>Panier : {nombreArticles(panier)} article(s)</p>
-      </header>
+      <Entete nombre={nombreArticles(panier)} />
 
       <main className="page">
         <section>
@@ -50,13 +48,7 @@ function App() {
             </select>
           </div>
 
-          {produitsAffiches.length === 0 && <p>Aucun produit ne correspond à votre recherche.</p>}
-
-          <div className="grille">
-            {produitsAffiches.map((produit) => (
-              <CarteProduit key={produit.id} produit={produit} onAjouter={ajouter} />
-            ))}
-          </div>
+          <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
         </section>
 
         <Panier lignes={panier} onRetirer={retirer} />
